@@ -1,5 +1,5 @@
 # Abhishek's portfolio
 
-Static portfolio; serve the folder with `python -m http.server`. The artwork is locally hosted from the MIT-licensed ASCII Magic library; its license is in `vendor/ascii-magic-art/LICENSE`.
+A static single-page portfolio published at https://abhishekdv.tech. Serve locally with `python -m http.server`.
 
-Projects and notes intentionally start empty until their content is supplied. Project Nirv has an introductory header and a link to its existing site; article integration is deferred. The site uses dark mode only. Artwork respects reduced-motion preferences and has a global pause control.
+Project entries are maintained in `content.js`. The ASCII artwork uses the MIT-licensed ASCII Magic library (see `vendor/ascii-magic-art/LICENSE`); Spectral fonts are included under the SIL Open Font License (see `fonts/OFL.txt`).

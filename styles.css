@@ -38,3 +38,19 @@ html[data-theme=dark]{--bg:#000;--bar:#000}
  .hero .ascii-hero{left:46%;right:0;width:54%;mask-image:linear-gradient(to right,transparent 0%,#000 12%),linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%);mask-composite:intersect}
 }
 @media(max-width:700px){.hero{padding-bottom:260px}.hero .ascii-hero{top:auto;bottom:20px;height:230px}}
+
+/* Project archive and link row, following the existing restrained palette. */
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:42px;margin-top:28px}
+.work-card{border-top:1px solid var(--line);padding:25px 0 28px;min-width:0}
+.work-tag{color:var(--accent);font-size:13px;margin:0 0 7px}
+.work-card h3{font-size:21px;line-height:1.25;font-weight:600;margin:0 0 10px}
+.work-description,.work-status{font-size:15px;line-height:1.65;color:var(--muted);margin:0 0 13px}
+.work-status{color:var(--text);font-size:13px}
+.tech-list{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:16px 0 0}
+.tech-list li{border:1px solid var(--line);border-radius:3px;padding:2px 8px;color:var(--muted);font-size:12px;line-height:1.5}
+.work-links{display:flex;gap:18px;margin-top:18px;font-size:14px}
+.work-links a,.about-copy a{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.work-links a:hover,.about-copy a:hover,.social-links a:hover{color:var(--accent)}
+.about-copy{max-width:66ch;color:var(--muted)}.about-copy p{margin:0 0 14px}.about-copy a{color:var(--text)}
+footer{padding:26px 0;align-items:flex-start}footer p{margin:4px 0 0}footer nav.social-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 22px}footer nav.social-links a{font-size:14px}
+@media(max-width:700px){.project-grid{grid-template-columns:1fr}.work-card{padding:22px 0}.social-links{order:initial;width:100%;overflow:visible}footer nav.social-links{justify-content:flex-start;padding:0}footer{gap:20px}}
