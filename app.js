@@ -1,33 +1,35 @@
 for (const project of window.portfolioProjects || []) {
   const card = document.createElement('article');
   card.className = project.highlight ? 'work-card' : 'project-row';
-  if (project.tag) {
-    const tag = document.createElement('p'); tag.className = 'work-tag'; tag.textContent = project.tag; card.append(tag);
-  }
   const title = document.createElement('h4');
+  const primary = project.links?.find(([, url]) => url.startsWith('#')) || project.links?.[0];
+  const titleContent = primary ? document.createElement('a') : document.createElement('span');
+  if (primary) {
+    titleContent.href = primary[1];
+    if (!primary[1].startsWith('#')) { titleContent.target = '_blank'; titleContent.rel = 'noopener noreferrer'; }
+  }
   if (project.title === 'm33') {
     const logo = document.createElement('img');
-    logo.src = 'images/m33-instagram-logo.jpg'; logo.alt = 'm33';
-    logo.className = 'm33-logo m33-logo-card'; logo.width = 88; logo.height = 88;
-    title.append(logo);
-  } else {
-    title.textContent = project.title;
+    logo.src = 'images/m33-instagram-logo.jpg'; logo.alt = '';
+    logo.className = 'm33-logo project-inline-logo'; logo.width = 28; logo.height = 28;
+    titleContent.append(logo);
   }
+  titleContent.append(document.createTextNode(project.title));
+  title.append(titleContent);
   const description = document.createElement('p');
   description.className = 'work-description'; description.textContent = project.description;
   card.append(title, description);
   if (project.proof) {
-    const proof = document.createElement('p');
-    proof.className = 'work-status'; proof.textContent = project.proof; card.append(proof);
+    description.append(document.createTextNode(' ' + project.proof));
   }
   if (project.links?.length) {
-    const links = document.createElement('div'); links.className = 'work-links';
-    for (const [label, url] of project.links) {
+    description.append(document.createTextNode(' — '));
+    project.links.forEach(([label, url], index) => {
+      if (index) description.append(document.createTextNode(' · '));
       const link = document.createElement('a'); link.href = url; link.textContent = label;
       if (!url.startsWith('#')) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
-      links.append(link);
-    }
-    card.append(links);
+      description.append(link);
+    });
   }
   document.getElementById(project.highlight ? 'project-highlights' : 'project-more').append(card);
 }

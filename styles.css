@@ -77,3 +77,14 @@ footer{padding:26px 0;align-items:flex-start}footer p{margin:4px 0 0}footer nav.
 #team-mushak .fact-grid p,#m33 .fact-grid p{margin-bottom:0}
 @media(max-width:700px){#team-mushak .fact-grid .work-card,#m33 .fact-grid .work-card{flex-basis:100%}}
 .m33-logo{display:block;width:88px;height:88px;object-fit:cover;border-radius:50%}.m33-section-logo{margin:0 0 16px}.m33-logo-card{margin:5px 0 14px}
+
+/* A compact, text-led project archive. */
+#projects .project-grid{display:block;margin-top:18px}
+#projects .project-grid,#projects .project-rows,#projects>.lead{max-width:72ch}
+#projects .work-card,#projects .project-row{border:0;padding:0;margin:0 0 24px}
+#projects .work-card h4,#projects .project-row h4{font-size:18px;line-height:1.4;margin:0 0 4px}
+#projects .work-card h4 a,#projects .project-row h4 a,#projects .work-description a{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px}
+#projects .work-card a:hover,#projects .project-row a:hover{color:var(--accent)}
+#projects .work-description{font-size:16px;line-height:1.65;margin:0}
+#projects .project-group-title{margin-top:42px;font-size:21px}
+#projects .project-inline-logo{display:inline-block;width:64px;height:64px;vertical-align:middle;margin:0 9px 0 0}
