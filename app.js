@@ -5,7 +5,14 @@ for (const project of window.portfolioProjects || []) {
     const tag = document.createElement('p'); tag.className = 'work-tag'; tag.textContent = project.tag; card.append(tag);
   }
   const title = document.createElement('h4');
-  title.textContent = project.title;
+  if (project.title === 'm33') {
+    const logo = document.createElement('img');
+    logo.src = 'images/m33-instagram-logo.jpg'; logo.alt = 'm33';
+    logo.className = 'm33-logo m33-logo-card'; logo.width = 88; logo.height = 88;
+    title.append(logo);
+  } else {
+    title.textContent = project.title;
+  }
   const description = document.createElement('p');
   description.className = 'work-description'; description.textContent = project.description;
   card.append(title, description);

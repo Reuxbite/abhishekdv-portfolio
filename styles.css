@@ -76,3 +76,4 @@ footer{padding:26px 0;align-items:flex-start}footer p{margin:4px 0 0}footer nav.
 #team-mushak .fact-grid h3,#m33 .fact-grid h3{font-size:17px}
 #team-mushak .fact-grid p,#m33 .fact-grid p{margin-bottom:0}
 @media(max-width:700px){#team-mushak .fact-grid .work-card,#m33 .fact-grid .work-card{flex-basis:100%}}
+.m33-logo{display:block;width:88px;height:88px;object-fit:cover;border-radius:50%}.m33-section-logo{margin:0 0 16px}.m33-logo-card{margin:5px 0 14px}
