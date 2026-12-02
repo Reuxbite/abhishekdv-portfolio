@@ -170,3 +170,8 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url('i
 @media(min-width:701px){.topbar,.about-header{min-height:clamp(285px,30vw,390px)}}
 @media(max-width:700px){.topbar,.about-header{min-height:235px}}
 .animation-header canvas{mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.9) 12%,#000 24%)}
+
+/* Fade all edges of the artwork into the header. */
+.animation-header .ascii-frame canvas{width:auto!important;max-width:100%!important;height:100%!important;left:50%;right:auto;transform:translateX(-50%);object-fit:contain!important;mask-image:radial-gradient(ellipse 70% 69% at center,#000 48%,rgba(0,0,0,.8) 65%,transparent 100%)}
+
+.animation-header .ascii-frame{mask-image:linear-gradient(to right,transparent,#000 24%,#000 76%,transparent),linear-gradient(to bottom,transparent,#000 20%,#000 80%,transparent);mask-composite:intersect}
