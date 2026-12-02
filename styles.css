@@ -165,3 +165,8 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url('i
 .animation-header .ascii-frame{left:50%;right:0;background:transparent}
 .animation-header canvas{object-position:center;mask-image:linear-gradient(to right,transparent 0%,#000 18%);filter:saturate(1.2) brightness(1.25)}
 @media(max-width:700px){.topbar{min-height:200px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:12px}.topbar>nav{gap:8px 12px}.topbar>nav a{white-space:normal}.animation-header .ascii-frame{left:48%}.animation-header canvas{object-position:center;mask-image:linear-gradient(to right,transparent,#000 15%)}}
+
+/* Give the scene more height to fill the right side without distortion. */
+@media(min-width:701px){.topbar,.about-header{min-height:clamp(285px,30vw,390px)}}
+@media(max-width:700px){.topbar,.about-header{min-height:235px}}
+.animation-header canvas{mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.9) 12%,#000 24%)}
