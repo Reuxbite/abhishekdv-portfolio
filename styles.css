@@ -90,7 +90,12 @@ footer{padding:26px 0;align-items:flex-start}footer p{margin:4px 0 0}footer nav.
 #projects .project-inline-logo{display:inline-block;width:64px;height:64px;vertical-align:middle;margin:0 9px 0 0}
 
 /* Reference gradient behind the full page. */
-body{background-image:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url('images/moon-haze.png');background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+/* Lantern Dusk: reference stops and a 7px braille-like dot pitch. */
+body{background-image:linear-gradient(rgba(0,0,0,.57),rgba(0,0,0,.57)),url('images/lantern-braille.svg'),linear-gradient(to bottom,#28344F 0%,#65637A 25%,#C1AC9A 50%,#BDA6A3 75%,#8E939E 100%);background-position:center,center,center;background-size:cover,auto,cover;background-repeat:no-repeat,repeat,no-repeat;background-attachment:fixed,fixed,fixed}
+footer{position:relative;isolation:isolate;min-height:220px;padding:28px;color:#fff;border:0;align-items:flex-end;background:linear-gradient(to top,rgba(0,0,0,.88),rgba(0,0,0,.08) 85%),url('images/footer-landscape.png') center 55% / cover no-repeat}
+footer nav a{color:#fff}footer p{color:#eee}.notes-page{min-height:calc(100vh - 310px);padding:65px 0}.notes-page .home-section{border:0}
+@media(max-width:700px){footer{min-height:230px;padding:22px;align-content:end}footer nav.social-links{width:auto} .notes-page{padding:30px 0}}
+
 .section-actions{display:flex;flex-wrap:wrap;gap:12px}
 
 /* Short, optional entrance motion; native scrolling remains in control. */

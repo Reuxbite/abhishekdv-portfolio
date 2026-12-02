@@ -6,7 +6,7 @@ for (const project of window.portfolioProjects || []) {
   const titleContent = primary ? document.createElement('a') : document.createElement('span');
   if (primary) {
     titleContent.href = primary[1];
-    if (!primary[1].startsWith('#')) { titleContent.target = '_blank'; titleContent.rel = 'noopener noreferrer'; }
+    if (/^https?:\/\//i.test(primary[1])) { titleContent.target = '_blank'; titleContent.rel = 'noopener noreferrer'; }
   }
   if (project.title === 'm33') {
     const logo = document.createElement('img');
@@ -27,7 +27,7 @@ for (const project of window.portfolioProjects || []) {
     project.links.forEach(([label, url], index) => {
       if (index) description.append(document.createTextNode(' · '));
       const link = document.createElement('a'); link.href = url; link.textContent = label;
-      if (!url.startsWith('#')) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+      if (/^https?:\/\//i.test(url)) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
       description.append(link);
     });
   }
