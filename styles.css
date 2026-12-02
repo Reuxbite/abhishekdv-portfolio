@@ -129,12 +129,12 @@ footer nav.social-links a,footer p{color:#fff}
 @media(max-width:700px){.animation-header{height:125px}.hero{min-height:0;padding:38px 0 52px}.footer-inner{width:calc(100% - 38px);padding:24px 0;flex-wrap:wrap;align-content:end}.footer-inner nav.social-links{width:100%;justify-content:flex-start}footer{min-height:260px}.notes-page{min-height:calc(100vh - 300px)}}
 
 /* Expand the character scenes across the shallow header. */
-.animation-header canvas{object-fit:fill!important}
+.animation-header canvas{object-fit:cover!important;object-position:center}
 .about-header{position:relative;isolation:isolate;min-height:140px}
 .about-header>.animation-header{position:absolute;z-index:-1;top:0;left:0;height:100%;pointer-events:none}
 .about-header>.brand,.about-header>nav{position:relative;text-shadow:0 1px 3px #000,0 1px 8px #000}
 /* Fade the lighter landscape into the page; keep footer links clear. */
 footer{min-height:clamp(180px,21vw,260px);background:none;isolation:isolate}
-footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url('images/footer-landscape.png') center 47% / cover no-repeat;filter:brightness(1.18) saturate(.72);opacity:.76;mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.64) 34%,#000 68%,rgba(0,0,0,.6) 100%);pointer-events:none}
+footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url('images/footer-landscape.png') center 47% / cover no-repeat;filter:brightness(1.18) saturate(.72);opacity:.62;mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.06) 12%,rgba(0,0,0,.28) 35%,rgba(0,0,0,.6) 65%,rgba(0,0,0,.72) 100%);pointer-events:none}
 .footer-inner{text-shadow:0 1px 3px #090a10,0 1px 7px #090a10,0 1px 12px #090a10}
 @media(max-width:700px){.about-header{min-height:135px}.about-header>.animation-header{height:100%;top:0}footer{min-height:210px}}
