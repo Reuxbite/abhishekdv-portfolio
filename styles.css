@@ -91,3 +91,4 @@ footer{padding:26px 0;align-items:flex-start}footer p{margin:4px 0 0}footer nav.
 
 /* Reference gradient behind the full page. */
 body{background-image:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url('images/moon-haze.png');background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
+.section-actions{display:flex;flex-wrap:wrap;gap:12px}
