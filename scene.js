@@ -20,7 +20,10 @@ function mount(pre){
 const art=document.querySelectorAll('pre[data-scene]');
 if('IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{
-    for(const entry of entries)if(entry.isIntersecting){if(!scenes.has(entry.target))mount(entry.target);observer.unobserve(entry.target)}
+    for(const entry of entries){
+      if(entry.isIntersecting){if(!scenes.has(entry.target))mount(entry.target)}
+      else if(scenes.has(entry.target)){scenes.get(entry.target)();scenes.delete(entry.target)}
+    }
   },{rootMargin:'150px'});
   art.forEach(pre=>observer.observe(pre));
 }else art.forEach(mount);

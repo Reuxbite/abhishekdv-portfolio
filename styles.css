@@ -92,3 +92,7 @@ footer{padding:26px 0;align-items:flex-start}footer p{margin:4px 0 0}footer nav.
 /* Reference gradient behind the full page. */
 body{background-image:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)),url('images/moon-haze.png');background-position:center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
 .section-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Short, optional entrance motion; native scrolling remains in control. */
+@media(prefers-reduced-motion:no-preference){.scroll-revealed{animation:section-arrive .35s ease-out both}@keyframes section-arrive{from{opacity:.7;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}}
+.about-page{min-height:calc(100vh - 190px)}
