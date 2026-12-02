@@ -28,14 +28,14 @@ if('IntersectionObserver' in window){
   art.forEach(pre=>observer.observe(pre));
 }else art.forEach(mount);
 function refresh(){for(const pre of scenes.keys())mount(pre)}
-pause.addEventListener('click',()=>{paused=!paused;pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'Play animations':'Pause animations';refresh()});
-document.querySelector('.hero').addEventListener('pointerdown',event=>{
+pause?.addEventListener('click',()=>{paused=!paused;pause.setAttribute('aria-pressed',String(paused));pause.textContent=paused?'Play animations':'Pause animations';refresh()});
+document.querySelector('.hero')?.addEventListener('pointerdown',event=>{
   if(paused||reduced.matches||event.target.closest('a,button'))return;
   const hero=event.currentTarget,rect=hero.getBoundingClientRect(),y=event.clientY-rect.top;
   if(y<rect.height*.48||y>rect.height*.9)return;
   const ripple=document.createElement('span');ripple.className='ascii-ripple';ripple.setAttribute('aria-hidden','true');ripple.textContent='·  .  ·';
   ripple.style.left=`${event.clientX-rect.left}px`;ripple.style.top=`${y}px`;hero.append(ripple);ripple.addEventListener('animationend',()=>ripple.remove(),{once:true});
 });
-function motionChanged(){pause.hidden=reduced.matches;refresh()}
+function motionChanged(){if(pause)pause.hidden=reduced.matches;refresh()}
 if(reduced.addEventListener)reduced.addEventListener('change',motionChanged);else reduced.addListener(motionChanged);
 motionChanged();
