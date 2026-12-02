@@ -138,3 +138,11 @@ footer{min-height:clamp(180px,21vw,260px);background:none;isolation:isolate}
 footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url('images/footer-landscape.png') center 47% / cover no-repeat;filter:brightness(1.18) saturate(.72);opacity:.62;mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.06) 12%,rgba(0,0,0,.28) 35%,rgba(0,0,0,.6) 65%,rgba(0,0,0,.72) 100%);pointer-events:none}
 .footer-inner{text-shadow:0 1px 3px #090a10,0 1px 7px #090a10,0 1px 12px #090a10}
 @media(max-width:700px){.about-header{min-height:135px}.about-header>.animation-header{height:100%;top:0}footer{min-height:210px}}
+
+/* Navigation sits over the complete animation, without stretching or cropping. */
+.topbar{position:relative;isolation:isolate;min-height:190px;height:auto}
+.topbar>.animation-header{position:absolute;z-index:-1;top:0;left:0;height:100%;pointer-events:none}
+.animation-header .ascii-frame{background:radial-gradient(ellipse at center,#1b2533 0%,#20263a 40%,#28344f 100%)}
+.animation-header canvas{object-fit:contain!important;object-position:center}
+.topbar>.brand,.topbar>nav,.topbar>.motion-toggle{position:relative;text-shadow:0 1px 3px #000,0 1px 8px #000}
+@media(max-width:700px){.topbar,.about-header{min-height:150px}.topbar>.animation-header{height:100%;top:0}.topbar>.motion-toggle{position:absolute;right:0;top:20px}}
