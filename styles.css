@@ -156,3 +156,12 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url('i
 .animation-header canvas{object-position:90% center;filter:saturate(1.2) brightness(1.24);opacity:1;mask-image:linear-gradient(to right,transparent 0%,#000 40%)}
 .topbar nav a{color:#fff;text-shadow:0 1px 3px #000,0 0 7px #000,0 0 13px #000}
 @media(max-width:700px){.topbar,.about-header{min-height:185px}.animation-header canvas{object-position:100% center;mask-image:linear-gradient(to right,transparent 0%,#000 30%)}}
+
+/* Navigation stacks at left; the scene occupies the right half. */
+.topbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;justify-items:start;row-gap:15px}
+.topbar>.brand{grid-column:1;grid-row:1;width:auto;margin:0}
+.topbar>nav{grid-column:1;grid-row:2;width:auto;max-width:100%;padding:0;display:flex;flex-wrap:wrap;gap:10px 20px;overflow:visible}
+.animation-header{background:radial-gradient(ellipse at 75% 50%,#1b2533,#28344f 80%)}
+.animation-header .ascii-frame{left:50%;right:0;background:transparent}
+.animation-header canvas{object-position:center;mask-image:linear-gradient(to right,transparent 0%,#000 18%);filter:saturate(1.2) brightness(1.25)}
+@media(max-width:700px){.topbar{min-height:200px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:12px}.topbar>nav{gap:8px 12px}.topbar>nav a{white-space:normal}.animation-header .ascii-frame{left:48%}.animation-header canvas{object-position:center;mask-image:linear-gradient(to right,transparent,#000 15%)}}

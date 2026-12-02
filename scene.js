@@ -13,18 +13,20 @@ function mount(pre){
   const piece=works[pre.dataset.scene];if(!piece)return;
   const current=scenes.get(pre);if(current)current();
   const look=pre.dataset.scene==='summit'?{look:'dots',all:true}:{};
-  const stop=play(pre,piece,{speed:.6,maxFps:12,still:reduced.matches,t0:pre.dataset.scene==='typewriter'?2.5:0,look});
+  const stop=play(pre,piece,{speed:.85,maxFps:12,still:reduced.matches,t0:pre.dataset.scene==='typewriter'?2.5:0,look});
   scenes.set(pre,stop);
 }
 const art=document.querySelectorAll('pre[data-scene]');
 if('IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
-      if(entry.isIntersecting){if(!scenes.has(entry.target))mount(entry.target)}
-      else if(scenes.has(entry.target)){scenes.get(entry.target)();scenes.delete(entry.target)}
+      const pre=entry.target.querySelector('pre[data-scene]');
+      if(!pre)continue;
+      if(entry.isIntersecting){if(!scenes.has(pre))mount(pre)}
+      else if(scenes.has(pre)){scenes.get(pre)();scenes.delete(pre)}
     }
   },{rootMargin:'150px'});
-  art.forEach(pre=>observer.observe(pre));
+  art.forEach(pre=>observer.observe(pre.parentElement));
 }else art.forEach(mount);
 function refresh(){for(const pre of scenes.keys())mount(pre)}
 document.querySelector('.hero')?.addEventListener('pointerdown',event=>{
