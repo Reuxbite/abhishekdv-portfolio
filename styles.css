@@ -146,3 +146,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:url('i
 .animation-header canvas{object-fit:contain!important;object-position:center}
 .topbar>.brand,.topbar>nav,.topbar>.motion-toggle{position:relative;text-shadow:0 1px 3px #000,0 1px 8px #000}
 @media(max-width:700px){.topbar,.about-header{min-height:150px}.topbar>.animation-header{height:100%;top:0}.topbar>.motion-toggle{position:absolute;right:0;top:20px}}
+
+/* Let the navigation artwork emerge from the right. */
+.animation-header canvas{object-position:90% center;mask-image:linear-gradient(to right,transparent 5%,#000 50%)}
+@media(max-width:700px){.animation-header canvas{object-position:100% center;mask-image:linear-gradient(to right,transparent 0%,#000 38%)}}
