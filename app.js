@@ -31,5 +31,12 @@ for (const project of window.portfolioProjects || []) {
       description.append(link);
     });
   }
+  if (project.image) {
+    const figure = document.createElement('figure'); figure.className = 'rover-photo';
+    const image = document.createElement('img'); image.src = project.image.src; image.alt = project.image.alt;
+    image.width = project.image.width; image.height = project.image.height; image.loading = 'lazy';
+    const caption = document.createElement('figcaption'); caption.textContent = project.image.caption;
+    figure.append(image, caption); card.append(figure);
+  }
   document.getElementById(project.highlight ? 'project-highlights' : 'project-more').append(card);
 }
